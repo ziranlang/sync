@@ -14,5 +14,9 @@
   },
   "dependencies": {
     "ziran/json": "latest"
-  }
+  },
+  "assets": [
+    "audit/README.md",
+    "audit/report.json"
+  ]
 }

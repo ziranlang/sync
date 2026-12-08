@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "module": "ziran/sync",
+  "audit_kind": "source-review",
+  "reviewer": "Codex-assisted internal review",
+  "reviewed_at": "2026-12-08",
+  "source_commit": "4dd08d970ef98da5f8c33904209131430378be3a",
+  "source_files": {
+    "inbox.ts": "a6c7a5b936e3ea119109224fe09d3a611d5cc4dd2f7924e44591f0254891d73e",
+    "outbox.ts": "3022e378e4d5123543cc11a62ab899db349d9d4fa70ab911aedb91ac83fc6660",
+    "zx-package.json": "51a2ad2303dc25ae3ed25852ead73b1afffea56e19c7610c9a9302ecf403da45"
+  },
+  "status": "reviewed-with-findings",
+  "findings": [
+    {
+      "id": "SYNC-01",
+      "severity": "medium",
+      "status": "open",
+      "title": "Input size limits are the caller\u2019s responsibility",
+      "files": [
+        "inbox.ts",
+        "outbox.ts"
+      ],
+      "evidence": "The stage, validation and copy loops scale with caller-provided arrays. No page count, write count, byte budget or string length limit is enforced by these two APIs.",
+      "recommendation": "Enforce explicit transport and storage budgets before staging remote batches."
+    },
+    {
+      "id": "SYNC-02",
+      "severity": "low",
+      "status": "open",
+      "title": "Unchanged writes are shared between snapshots",
+      "files": [
+        "outbox.ts"
+      ],
+      "evidence": "The outbox copies the outer object while reusing existing PendingWrite references. A caller mutating a retained record can change multiple snapshots.",
+      "recommendation": "Treat published snapshots and pending records as immutable at call sites and document that ownership requirement."
+    },
+    {
+      "id": "SYNC-03",
+      "severity": "integration",
+      "status": "open",
+      "title": "Sender trust and commit durability are external",
+      "files": [
+        "inbox.ts",
+        "outbox.ts"
+      ],
+      "evidence": "The staging helpers validate sequence and cursor shapes but do not authenticate pages or acknowledgements, nor persist the result or its cursor.",
+      "recommendation": "Accept only authenticated, scoped pages and acknowledgements. Persist the accepted writes and cursor in the same transaction."
+    }
+  ],
+  "limitations": [
+    "Covers staging helpers and package metadata, not clients, servers, quota enforcement or persistence providers.",
+    "Digests identify this working-tree review snapshot, including the manifest reporting assets added after the baseline commit."
+  ],
+  "quantum": {
+    "classification": "no-cryptography",
+    "algorithms": [],
+    "notes": "The sync layer uses no cryptographic algorithms. Authentication and encryption are supplied by its caller."
+  },
+  "references": [
+    {
+      "title": "NIST IR 8547, Transition to Post-Quantum Cryptography Standards",
+      "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "accessed_at": "2026-12-08"
+    }
+  ]
+}
