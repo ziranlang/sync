@@ -9,10 +9,10 @@
     "file": "bundle.tar",
     "sha256": "c11434560173083615020923d365028a9d3ee16ca2efce6c806a25fe7a28a967"
   },
-  "commit": "95e7605a0520a918c23143501620ac8dafc7ec7f",
+  "commit": "7870baa88ef118843e05fb6bd453b1b62924651b",
   "dependencies": {
     "ziran/json": {
-      "commit": "3e41139b9023bd3c032ce1c0d1ea6e1ccb2f9c6f",
+      "commit": "1c684f56d21c74a8347a205b700d3b73624f48ac",
       "source": "sibling:json"
     }
   },
@@ -35,7 +35,7 @@
               },
               {
                 "name": "isObject",
-                "type": "(arg0: unknown) => boolean"
+                "type": "(arg0: unknown) => arg0 is { [key: string]: unknown; }"
               }
             ],
             "id": "../json/json.ts"
@@ -44,7 +44,7 @@
             "exports": [
               {
                 "name": "createInbox",
-                "type": "(arg0: number) => void | { \"stage\": (arg0: string, arg1: { \"records\": Array<{ \"collection\": string; \"id\": string; \"document\": string; \"deleted_at\": number; \"updated_at\": number; }>; \"cursor\": string; \"version\": number; }) => boolean; \"records\": () => Array<{ \"collection\": string; \"id\": string; \"document\": string; \"deleted_at\": number; \"updated_at\": number; }>; \"progress\": () => { \"count\": number; \"complete\": boolean; \"cursor\": string; \"version\": number; \"since\": number; }; }"
+                "type": "(arg0: number) => undefined | { \"stage\": (arg0: string, arg1: { \"records\": Array<{ \"collection\": string; \"id\": string; \"document\": string; \"deleted_at\": number; \"updated_at\": number; }>; \"cursor\": string; \"version\": number; }) => boolean; \"records\": () => Array<{ \"collection\": string; \"id\": string; \"document\": string; \"deleted_at\": number; \"updated_at\": number; }>; \"progress\": () => { \"count\": number; \"complete\": boolean; \"cursor\": string; \"version\": number; \"since\": number; }; }"
               }
             ],
             "id": "inbox.ts"
@@ -55,9 +55,9 @@
       },
       "file": "inbox.zx",
       "interface": "inbox.zx.d.ts",
-      "interface_sha256": "2cecd83ee7d34ea97218dab5167bb4054afcdb27255fbe2d583a808dbf062547",
+      "interface_sha256": "4c7698f72aa811c1331536910f5c441f1cac0616f05e4352b0d726345320569b",
       "kind": "library",
-      "sha256": "1b65255a0268f303f68788af2a3166576b86e778fc1acfc9bf1ddd06ed221e70",
+      "sha256": "3fadc5079684c55eacdee3b9f5fd5e05e5faa68c979d59b10d34dac04b6ed8a0",
       "source": "inbox.ts"
     },
     "outbox": {
@@ -77,7 +77,7 @@
               },
               {
                 "name": "isObject",
-                "type": "(arg0: unknown) => boolean"
+                "type": "(arg0: unknown) => arg0 is { [key: string]: unknown; }"
               }
             ],
             "id": "../json/json.ts"
@@ -86,15 +86,15 @@
             "exports": [
               {
                 "name": "acknowledge",
-                "type": "(arg0: { \"writes\": Array<{ \"collection\": string; \"id\": string; \"document\": string; \"sequence\": number; }>; \"next\": number; \"version\": number; [key: string]: unknown; }, arg1: Array<number>) => { \"writes\": Array<{ \"collection\": string; \"id\": string; \"document\": string; \"sequence\": number; }>; \"next\": number; \"version\": number; [key: string]: unknown; } | void"
+                "type": "(arg0: { \"writes\": Array<{ \"collection\": string; \"id\": string; \"document\": string; \"sequence\": number; }>; \"next\": number; \"version\": number; [key: string]: unknown; }, arg1: Array<number>) => { \"writes\": Array<{ \"collection\": string; \"id\": string; \"document\": string; \"sequence\": number; }>; \"next\": number; \"version\": number; [key: string]: unknown; } | undefined"
               },
               {
                 "name": "enqueue",
-                "type": "(arg0: { \"writes\": Array<{ \"collection\": string; \"id\": string; \"document\": string; \"sequence\": number; }>; \"next\": number; \"version\": number; [key: string]: unknown; }, arg1: Array<{ \"document\": string; \"id\": string; \"collection\": string; }>) => { \"writes\": Array<{ \"collection\": string; \"id\": string; \"document\": string; \"sequence\": number; }>; \"next\": number; \"version\": number; [key: string]: unknown; } | void"
+                "type": "(arg0: { \"writes\": Array<{ \"collection\": string; \"id\": string; \"document\": string; \"sequence\": number; }>; \"next\": number; \"version\": number; [key: string]: unknown; }, arg1: Array<{ \"document\": string; \"id\": string; \"collection\": string; }>) => { \"writes\": Array<{ \"collection\": string; \"id\": string; \"document\": string; \"sequence\": number; }>; \"next\": number; \"version\": number; [key: string]: unknown; } | undefined"
               },
               {
                 "name": "validOutbox",
-                "type": "(arg0: unknown) => boolean"
+                "type": "(arg0: unknown) => arg0 is { \"writes\": Array<{ \"collection\": string; \"id\": string; \"document\": string; \"sequence\": number; }>; \"next\": number; \"version\": number; [key: string]: unknown; }"
               },
               {
                 "name": "emptyOutbox",
@@ -109,17 +109,17 @@
       },
       "file": "outbox.zx",
       "interface": "outbox.zx.d.ts",
-      "interface_sha256": "63a2536fdcc010232e4a1fd0b298f0384d4fb7cb1029f1c086ad5c4b9b77a86c",
+      "interface_sha256": "5f6032cb3beee54fc7a810c7c6b2c9c887b4b67c04caf2e8147c39adebba93cc",
       "kind": "library",
-      "sha256": "a476177da709a34e2eb4454d8b1728594401cbc8d453fe3c957fc381592343a4",
+      "sha256": "b3df82ff9ef3eff1db52d1d7a9897de82314bdc82aa708ad1583673cf010c0a6",
       "source": "outbox.ts"
     }
   },
   "format": 1,
   "name": "ziran/sync",
   "toolchain": {
-    "commit": "39b6b8b54309910287eb9a9ae21ae36cfbe7ecb0",
-    "compiler_sha256": "8807df313b44eb0c10745836a459ab4c3150498c7eb6cc76f0befff30ca21866",
+    "commit": "62c1729ab6dea8c62a016c5e832598587e6605b0",
+    "compiler_sha256": "c76d86d2ce6106757d34e4fcce530e9e6c609cd65d0e76f847e9b61453833516",
     "repository": "ziran/tao",
     "ziran_sha256": "840363c61122ea2f83415205eb6d8d645bb4adc4c9b4e738528b6a0136156308"
   }
