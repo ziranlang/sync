@@ -1,4 +1,4 @@
-import { native } from "ziran/host";
+import { native } from "ziran";
 
 // Payloads are immutable strings. Application schemas and transport encryption
 // stay outside this module. Save this state atomically with the records it queues.
