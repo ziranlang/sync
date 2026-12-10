@@ -3,12 +3,14 @@
   "module": "ziran/sync",
   "audit_kind": "source-review",
   "reviewer": "Codex-assisted internal review",
-  "reviewed_at": "2026-12-08",
+  "reviewed_at": "2026-12-09",
   "source_commit": "4dd08d970ef98da5f8c33904209131430378be3a",
   "source_files": {
-    "inbox.ts": "a6c7a5b936e3ea119109224fe09d3a611d5cc4dd2f7924e44591f0254891d73e",
-    "outbox.ts": "3022e378e4d5123543cc11a62ab899db349d9d4fa70ab911aedb91ac83fc6660",
-    "zx-package.json": "51a2ad2303dc25ae3ed25852ead73b1afffea56e19c7610c9a9302ecf403da45"
+    "inbox.ts": "fc4ee32629ff68d71757ea4e30c294d9f5d1b74dedd77e46d2d4844d892dbedd",
+    "native.c": "b5d5fd00d2dcb1d4aaebf211747ffd1cc334fd4a9bf714d892a6ea5b21059bfe",
+    "native.json": "d7e6ce252a40012af67af48e7e3cab1c02349fc6e35f8d6f0879fb8840e79fc6",
+    "outbox.ts": "55a2aa7d6b436b4de98dec4ebe7c2a32331d41f013133924b57f57cd96684374",
+    "zx-package.json": "1e89f5a44ae048a86203ad895d8f859406d0e4baf1d4633abf3aa382671c5f99"
   },
   "status": "reviewed-with-findings",
   "findings": [
@@ -16,12 +18,13 @@
       "id": "SYNC-01",
       "severity": "medium",
       "status": "open",
-      "title": "Input size limits are the caller\u2019s responsibility",
+      "title": "Input size limits are the caller’s responsibility",
       "files": [
         "inbox.ts",
-        "outbox.ts"
+        "outbox.ts",
+        "native.c"
       ],
-      "evidence": "The stage, validation and copy loops scale with caller-provided arrays. No page count, write count, byte budget or string length limit is enforced by these two APIs.",
+      "evidence": "The native stage, validation, replacement and copy loops process caller-sized arrays and strings. The number of accumulated records and cursors is unbounded in this module.",
       "recommendation": "Enforce explicit transport and storage budgets before staging remote batches."
     },
     {
@@ -30,9 +33,10 @@
       "status": "open",
       "title": "Unchanged writes are shared between snapshots",
       "files": [
-        "outbox.ts"
+        "outbox.ts",
+        "native.c"
       ],
-      "evidence": "The outbox copies the outer object while reusing existing PendingWrite references. A caller mutating a retained record can change multiple snapshots.",
+      "evidence": "The native outbox only copies the outer snapshot and new or changed rows. A caller mutating a reused PendingWrite can affect multiple snapshots.",
       "recommendation": "Treat published snapshots and pending records as immutable at call sites and document that ownership requirement."
     },
     {
@@ -42,7 +46,8 @@
       "title": "Sender trust and commit durability are external",
       "files": [
         "inbox.ts",
-        "outbox.ts"
+        "outbox.ts",
+        "native.c"
       ],
       "evidence": "The staging helpers validate sequence and cursor shapes but do not authenticate pages or acknowledgements, nor persist the result or its cursor.",
       "recommendation": "Accept only authenticated, scoped pages and acknowledgements. Persist the accepted writes and cursor in the same transaction."
@@ -62,6 +67,21 @@
       "title": "NIST IR 8547, Transition to Post-Quantum Cryptography Standards",
       "url": "https://csrc.nist.gov/pubs/ir/8547/final",
       "accessed_at": "2026-12-08"
+    }
+  ],
+  "follow_up_reviews": [
+    {
+      "reviewed_at": "2026-12-09",
+      "reviewer": "Codex-assisted internal review",
+      "source_commit": "7cae7a162dd7aad3fb68ef0733158e6625691f0e",
+      "files": [
+        "inbox.ts",
+        "native.c",
+        "native.json",
+        "outbox.ts",
+        "zx-package.json"
+      ],
+      "scope": "Reviewed the C validation and construction paths. Outbox checks safe integer order and identities, replaces writes with fresh sequence numbers, and checks acknowledgement bounds. The entire inbox page is validated before mutation. Captured state remains reachable through the native closures. Remote authentication, quotas, and persistence belong to the caller."
     }
   ]
 }
