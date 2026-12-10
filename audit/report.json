@@ -10,7 +10,7 @@
     "native.c": "b5d5fd00d2dcb1d4aaebf211747ffd1cc334fd4a9bf714d892a6ea5b21059bfe",
     "native.json": "d7e6ce252a40012af67af48e7e3cab1c02349fc6e35f8d6f0879fb8840e79fc6",
     "outbox.ts": "55a2aa7d6b436b4de98dec4ebe7c2a32331d41f013133924b57f57cd96684374",
-    "zx-package.json": "1e89f5a44ae048a86203ad895d8f859406d0e4baf1d4633abf3aa382671c5f99"
+    "zx-package.json": "ed6b7358e02c8b4e5817318c0ee7e7ed5aff10ee7bf2008914fc60417043dc25"
   },
   "status": "reviewed-with-findings",
   "findings": [
@@ -82,6 +82,15 @@
         "zx-package.json"
       ],
       "scope": "Reviewed the C validation and construction paths. Outbox checks safe integer order and identities, replaces writes with fresh sequence numbers, and checks acknowledgement bounds. The entire inbox page is validated before mutation. Captured state remains reachable through the native closures. Remote authentication, quotas, and persistence belong to the caller."
+    },
+    {
+      "reviewed_at": "2026-12-10",
+      "reviewer": "Codex-assisted internal review",
+      "source_commit": "fd3bcc21c40375f96c0c105acb1a6b1da8be393b",
+      "files": [
+        "zx-package.json"
+      ],
+      "scope": "Compared the manifest with the preceding review. The description is the only changed field. All other reviewed source fingerprints matched."
     }
   ]
 }

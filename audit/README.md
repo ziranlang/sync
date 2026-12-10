@@ -23,3 +23,6 @@ limits are caller responsibilities and deserve explicit integration checks for
 untrusted sync sources. No cryptographic transformations run in this module.
 
 Open findings and exact coverage are in [report.json](report.json).
+
+The manifest follow-up at `fd3bcc21c403` verified the description edit.
+All other manifest fields and reviewed source fingerprints matched.
