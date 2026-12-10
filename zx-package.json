@@ -12,11 +12,8 @@
       "kind": "library"
     }
   },
-  "dependencies": {
-    "ziran/json": "latest"
-  },
-  "assets": [
-    "audit/README.md",
-    "audit/report.json"
-  ]
+  "assets": ["audit/README.md", "audit/report.json"],
+  "hosts": {
+    "native": "native.json"
+  }
 }

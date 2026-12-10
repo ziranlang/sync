@@ -1,0 +1,4 @@
+{
+  "register": "zx_sync_register",
+  "sources": ["native.c"]
+}
