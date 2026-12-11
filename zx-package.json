@@ -12,8 +12,8 @@
       "kind": "library"
     }
   },
-  "assets": ["audit/README.md", "audit/report.json"],
-  "hosts": {
-    "native": "native.json"
-  }
+  "assets": [
+    "audit/README.md",
+    "audit/report.json"
+  ]
 }

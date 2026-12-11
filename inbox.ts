@@ -1,4 +1,4 @@
-import { native } from "ziran";
+import { zx_sync_create_inbox } from "./client.c";
 import type { Write } from "./outbox";
 
 export interface RemoteWrite extends Write {
@@ -27,4 +27,10 @@ export const createInbox: (since: number) =>
       records: () => RemoteWrite[];
       stage: (requestCursor: string, page: Page) => boolean;
     }
-  | undefined = native("sync.createInbox");
+  | undefined = zx_sync_create_inbox as (since: number) =>
+  | {
+      progress: () => Progress;
+      records: () => RemoteWrite[];
+      stage: (requestCursor: string, page: Page) => boolean;
+    }
+  | undefined;
