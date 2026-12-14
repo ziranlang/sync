@@ -1,6 +1,7 @@
 {
   "format": 1,
   "name": "ziran/sync",
+  "license": "BSD-3-Clause",
   "description": "Queue changes and sync them between devices.",
   "entries": {
     "inbox": {
@@ -13,6 +14,7 @@
     }
   },
   "assets": [
+    "LICENSE",
     "audit/README.md",
     "audit/report.json"
   ]
